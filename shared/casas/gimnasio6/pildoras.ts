@@ -22,8 +22,8 @@ export const PILDORAS: Pildora[] = [
   },
   {
     capitulo: 3,
-    nombre: "Sostén el trabajo de vender",
-    promesa: "Decide, prioriza y mantén la secuencia aunque pese el cansancio.",
+    nombre: "Sostén tu trabajo hasta el final",
+    promesa: "Decide, prioriza y sostén el trabajo aunque pese el cansancio.",
   },
 ];
 
