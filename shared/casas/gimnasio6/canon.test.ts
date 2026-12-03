@@ -32,6 +32,10 @@ describe("Gimnasio 6 — pasos del capítulo", () => {
     assert.equal(c2.length, 12);
     assert.equal(c2[0]?.etiquetaSubcodigo, "Alguien de tu alrededor");
     assert.equal(c2[9]?.etiquetaSubcodigo, "Lo inesperado");
+    const c3 = pasosDelCapitulo(3, { capitulo: 3, subcodigo: 1, indice: 1, variante: 0 });
+    assert.equal(c3.length, 12);
+    assert.equal(c3[0]?.etiquetaSubcodigo, "Arranque y decisión");
+    assert.equal(c3[11]?.etiquetaSubcodigo, "Lo no planificado");
   });
 
   it("marca hecho / actual / pendiente sin adelantar el escenario futuro", () => {

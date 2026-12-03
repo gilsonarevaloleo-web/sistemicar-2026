@@ -54,7 +54,7 @@ describe("farmacia — píldoras", () => {
   });
 
   it("no existen píldoras no preparadas", () => {
-    assert.equal(puedeElegirPildora(libro(), 3), false);
+    assert.equal(puedeElegirPildora(libro(), 4), false);
   });
 
   it("al repetir una píldora sellada pasa al final de los sellados", () => {

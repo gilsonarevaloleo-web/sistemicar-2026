@@ -209,7 +209,7 @@ describe("gimnasio6Engine — capa profunda del límite", () => {
       assert.equal(ok.success, true);
       assert.equal(ok.libro.puntero.capitulo, 2);
       assert.equal(ok.pregunta.subcodigo, 1);
-      const mal = await post(3);
+      const mal = await post(4);
       assert.equal(mal.status, 400);
     });
   });

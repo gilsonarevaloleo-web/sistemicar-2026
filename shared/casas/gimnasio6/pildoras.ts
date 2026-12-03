@@ -20,6 +20,11 @@ export const PILDORAS: Pildora[] = [
     nombre: "Vence la crítica social ante tu propósito u oficio",
     promesa: "Sostente cuando alguien te ve desde arriba y te cuestiona.",
   },
+  {
+    capitulo: 3,
+    nombre: "Sostén el trabajo de vender",
+    promesa: "Decide, prioriza y mantén la secuencia aunque pese el cansancio.",
+  },
 ];
 
 export type EstadoPildora = "disponible" | "en_curso" | "completada";

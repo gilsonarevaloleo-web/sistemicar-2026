@@ -1,7 +1,7 @@
 /**
  * Preguntas del módulo 1 (exposición social ante un producto).
- * Capítulo 1 y 2: 12 preguntas cada uno (4 subcódigos × 3).
- * C3 y C4 se escriben después. No se inventan C1–C10 de a tres tiempos.
+ * Capítulos 1, 2 y 3: 12 preguntas cada uno (4 subcódigos × 3).
+ * C4 se escribe después. No se inventan C1–C10 de a tres tiempos.
  * Se entregan de a una. No se sella el capítulo en la primera.
  */
 
@@ -18,7 +18,7 @@ import type {
 export const ETIQUETA_CAPITULO: Record<CapituloId, string> = {
   1: "Seguridad en tu producto",
   2: "Fricción social",
-  3: "Tres canales",
+  3: "Trabajo aplicado a la venta",
   4: "Lo imprevisto",
 };
 
@@ -36,10 +36,10 @@ export const ETIQUETA_SUBCODIGO: Record<CapituloId, Record<SubcodigoId, string>>
     4: "Lo inesperado",
   },
   3: {
-    1: "Canal uno",
-    2: "Canal dos",
-    3: "Canal tres",
-    4: "Cierre",
+    1: "Arranque y decisión",
+    2: "Secuencia y monotonía",
+    3: "Relación y acontecimiento",
+    4: "Lo no planificado",
   },
   4: {
     1: "El golpe",
@@ -321,29 +321,161 @@ const C2: PreguntaCanon[] = [
     subcodigo: 4,
     indice: 1,
     escenario:
-      "Llegas a esa persona que podría impulsarte y, sin que lo esperaras, te mira desde arriba o te ayuda por compasión.",
-    pregunta: "¿Qué sientes en ese momento y en qué parte del cuerpo lo sientes?",
-    criterioMotor: "¿Nombró la sensación y el lugar en el cuerpo, o racionalizó?",
+      "Estás presentando tu propósito ante otros y surge una situación inesperada, fuera de tu control, que genera incomodidad en la sala.",
+    pregunta:
+      "Nombra esa escena y al personaje involucrado. ¿Qué haces exactamente en ese instante para sostener tu postura frente a los demás, sin ponerte a la defensiva ni huir?",
+    criterioMotor:
+      "¿Hay una acción visible que sostiene la postura, sin defensiva ni huida? No se adelanta el descuido de un tercero ni el quiebre de imagen.",
   },
   {
     capitulo: 2,
     subcodigo: 4,
     indice: 2,
-    escenario: "Te quedas con esa sensación sin huir de ella. Algo de lo que no te habías dado cuenta se vuelve visible.",
-    pregunta: "¿Qué ves ahora de ti que antes no veías?",
-    criterioMotor: "¿Hizo consciente algo inconsciente o dio un slogan?",
+    escenario:
+      "Ya tenías un plan para el contratiempo, pero una persona rompe algo de forma accidental y te deja expuesto ante el grupo, como si no controlaras la situación.",
+    pregunta:
+      "¿Quién es esa persona (dime su nombre)? ¿Qué haces en ese momento para regular tu emoción y mantener el temple frente a los demás?",
+    criterioMotor:
+      "¿Regula la emoción en caliente y mantiene el temple? No se juzga a la persona ni se salta al quiebre de imagen.",
   },
   {
     capitulo: 2,
     subcodigo: 4,
     indice: 3,
-    escenario: "Esa mirada de arriba ya no te hunde: te muestra hasta dónde puedes llegar.",
-    pregunta: "¿Qué cambia en ti cuando dejas de ser alguien a quien ayudan por compasión?",
-    criterioMotor: "¿Hay un cambio concreto o una flor? No se pide estrategia ni cálculo.",
+    escenario:
+      "Ya habías ganado cierta admiración o aprecio por tu propósito y tu figura, y te importaba lo que decían de ti. De pronto ocurre un hecho que rompe esa imagen de la que te sentías orgulloso.",
+    pregunta: "¿Qué pasó exactamente y qué movimiento concreto haces para seguir de pie frente al entorno?",
+    criterioMotor:
+      "¿Cierra con una acción o postura concreta tras el quiebre, sin queja y en lenguaje de fricción social?",
   },
 ];
 
-const CANON: PreguntaCanon[] = [...C1, ...C2];
+/** Trabajo aplicado a la venta: 3.1 arranque, 3.2 monotonía, 3.3 acontecimiento, 3.4 no planificado. */
+const C3: PreguntaCanon[] = [
+  {
+    capitulo: 3,
+    subcodigo: 1,
+    indice: 1,
+    escenario:
+      "Estás frente a tu propósito de vender lo que ofreces, en el punto exacto entre la inacción y el inicio del trabajo.",
+    pregunta:
+      "¿Qué decisión concreta tomas en este instante y cuál es el primer paso ejecutable que das para pasar de no hacer nada a trabajar en la venta?",
+    criterioMotor:
+      "¿Hay una decisión y un primer paso ejecutable frente a la inercia? No se adelanta priorización ni secuencias largas.",
+  },
+  {
+    capitulo: 3,
+    subcodigo: 1,
+    indice: 2,
+    escenario:
+      "Ya decidiste trabajar en la venta, pero dos tareas operativas compiten por tu atención en el mismo bloque de tiempo.",
+    pregunta: "¿Cuál priorizas primero, qué criterio usas y qué haces para no dispersarte en la otra?",
+    criterioMotor:
+      "¿Eligió una tarea con un criterio y un freno a la dispersión? No se salta a secuencias completas ni a monotonía.",
+  },
+  {
+    capitulo: 3,
+    subcodigo: 1,
+    indice: 3,
+    escenario:
+      "Inicias el trabajo con la mente fresca y sin cansancio, pero empieza a aparecer el sentimiento de deber: «tengo que cumplir este bloque».",
+    pregunta: "¿Qué secuencia mínima de pasos ejecutas para sostener el ritmo antes de que pese la repetición?",
+    criterioMotor:
+      "¿Dio una secuencia breve y ejecutable ante el primer pulso del deber? No se adelanta monotonía ni abandono.",
+  },
+  {
+    capitulo: 3,
+    subcodigo: 2,
+    indice: 1,
+    escenario:
+      "Ya ejecutas una secuencia ordenada de pasos para vender, pero la repetición pesa y aparece la sensación de «hacer siempre lo mismo».",
+    pregunta: "¿Qué haces para sostener la secuencia sin cortar el hilo ni desviarte hacia algo más cómodo?",
+    criterioMotor:
+      "¿Sostiene la secuencia ante la monotonía y el primer impulso de desvío? Sin choque relacional ni agotamiento extremo.",
+  },
+  {
+    capitulo: 3,
+    subcodigo: 2,
+    indice: 2,
+    escenario:
+      "La monotonía pesa cada vez más y tu atención busca salida: cambiar de tarea, postergar o entretenerte con algo trivial.",
+    pregunta: "¿Qué ajuste aplicas dentro de tu secuencia para frenar ese desvío y mantener el avance?",
+    criterioMotor:
+      "¿Hay un ajuste concreto dentro de la secuencia que frena el desvío? Sin eventos externos ni abandono total.",
+  },
+  {
+    capitulo: 3,
+    subcodigo: 2,
+    indice: 3,
+    escenario:
+      "El trabajo llega al tramo intermedio: ya pasó la novedad y solo queda sostener la secuencia paso a paso mientras la mente quiere aflojar.",
+    pregunta: "¿Cómo mantienes el orden y la precisión de cada paso sin saltar a tareas secundarias?",
+    criterioMotor:
+      "¿Describe continuidad operativa con orden y precisión? No se adelanta un acontecimiento externo ni el umbral de quemarse.",
+  },
+  {
+    capitulo: 3,
+    subcodigo: 3,
+    indice: 1,
+    escenario:
+      "Mientras avanzas en tu secuencia, interactúas con otra persona y ocurre un acontecimiento puntual que altera el orden previsto.",
+    pregunta: "¿Cómo reorganizas tus pasos para seguir operando sin perder el propósito de venta?",
+    criterioMotor:
+      "¿Reorganiza la secuencia y conserva el propósito? Sin debate de orgullo o reputación ni queja personal.",
+  },
+  {
+    capitulo: 3,
+    subcodigo: 3,
+    indice: 2,
+    escenario: "Ese acontecimiento desajusta tu plan y aumenta el desgaste mental de sostener el ritmo.",
+    pregunta: "¿Qué decisión operativa tomas sobre tu secuencia para reencauzar el trabajo sin soltar la ejecución?",
+    criterioMotor:
+      "¿Hay una decisión operativa que reencauza la secuencia y resiste el cansancio? No se adelanta lo no planificado ni el abandono.",
+  },
+  {
+    capitulo: 3,
+    subcodigo: 3,
+    indice: 3,
+    escenario:
+      "La carga de mantener la secuencia, absorber el acontecimiento y sostener el esfuerzo acumulado ya se siente con claridad.",
+    pregunta: "¿Cómo regulas tu ritmo para seguir con lucidez sin caer en el desvío?",
+    criterioMotor:
+      "¿Regula el ritmo y gestiona el cansancio? No se pasa a lo inesperado ni al borde de quemarse.",
+  },
+  {
+    capitulo: 3,
+    subcodigo: 4,
+    indice: 1,
+    escenario:
+      "Irrumpe un hecho no planificado en medio de tu jornada de venta, para el que no estabas preparado, y exige respuesta sobre la marcha.",
+    pregunta: "¿Cómo sostienes tu estructura de trabajo para que lo imprevisto no desarme tu secuencia?",
+    criterioMotor:
+      "¿Sostiene la estructura de trabajo ante lo imprevisto? Sin victimización ni reclamo a terceros.",
+  },
+  {
+    capitulo: 3,
+    subcodigo: 4,
+    indice: 2,
+    escenario:
+      "El cansancio acumulado llega al umbral: sientes el impulso fuerte de soltar o rendirte, cerca de quemarte.",
+    pregunta:
+      "¿Qué haces exactamente en ese punto crítico para resistir con criterio o cerrar el bloque sin abandonar por impulso?",
+    criterioMotor:
+      "¿Hay una acción concreta, con criterio, frente al abandono? No se adelanta el cierre de la píldora.",
+  },
+  {
+    capitulo: 3,
+    subcodigo: 4,
+    indice: 3,
+    escenario:
+      "Recorriste todo el trabajo de venta: decisión, prioridad, secuencia, monotonía, acontecimiento, imprevisto y umbral de abandono.",
+    pregunta: "¿Qué regla o decisión concreta de trabajo dejas establecida para tu próxima sesión de venta?",
+    criterioMotor:
+      "¿Deja una única regla o decisión accionable? Sin recapitular ni quejarse del recorrido.",
+  },
+];
+
+const CANON: PreguntaCanon[] = [...C1, ...C2, ...C3];
 
 export function preguntaCanon(
   capitulo: CapituloId,
@@ -361,7 +493,7 @@ export function preguntaCanon(
 }
 
 export function capituloPreparable(capitulo: CapituloId): boolean {
-  return capitulo === 1 || capitulo === 2;
+  return capitulo === 1 || capitulo === 2 || capitulo === 3;
 }
 
 export function siguientePuntero(
