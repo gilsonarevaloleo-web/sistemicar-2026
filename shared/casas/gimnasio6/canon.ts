@@ -18,7 +18,7 @@ import type {
 export const ETIQUETA_CAPITULO: Record<CapituloId, string> = {
   1: "Seguridad en tu producto",
   2: "Fricción social",
-  3: "Trabajo aplicado a la venta",
+  3: "El acto de trabajar",
   4: "Lo imprevisto",
 };
 
@@ -350,7 +350,7 @@ const C2: PreguntaCanon[] = [
   },
 ];
 
-/** Trabajo aplicado a la venta: 3.1 arranque, 3.2 monotonía, 3.3 acontecimiento, 3.4 no planificado. */
+/** El acto de trabajar: 3.1 arranque, 3.2 monotonía, 3.3 acontecimiento, 3.4 no planificado. */
 const C3: PreguntaCanon[] = [
   {
     capitulo: 3,
