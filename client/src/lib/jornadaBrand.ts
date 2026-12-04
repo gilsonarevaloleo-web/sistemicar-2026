@@ -95,6 +95,7 @@ export function isCommercialEntryPath(
   if (!pathname) return false;
   const path = pathname.split("?")[0] ?? pathname;
   return (
+    path === "/" ||
     path === "/bienvenida" ||
     path.startsWith("/bienvenida/") ||
     path === "/jornada-base" ||

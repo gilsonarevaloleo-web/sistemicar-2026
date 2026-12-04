@@ -5,7 +5,6 @@ User-agent: *
 
 # Páginas públicas permitidas
 Allow: /
-Allow: /blog
 Allow: /umbral
 Allow: /ventas-espejo
 Allow: /ventas-jornada
@@ -45,4 +44,4 @@ Disallow: /tutorial
 Disallow: /assets/
 
 # Sitemap (si existe)
-# Sitemap: https://sistemicar.app/sitemap.xml
+Sitemap: https://www.sistemicar.app/sitemap.xml
