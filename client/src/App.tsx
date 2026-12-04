@@ -5,6 +5,8 @@ import { createContext, useContext, useState, useEffect, useMemo, useRef, type R
 import { lazyWithRetry, lazyJornadaWithRetry } from "@/lib/lazyWithRetry";
 import { HouseRouteFallback } from "@/components/HouseRouteFallback";
 import { SellerRefCapture } from "./components/seller-ref-capture";
+import { RouteSeo } from "./components/route-seo";
+import { isRealSessionUser } from "./lib/realSession";
 import { JornadaShell } from "@/components/jornada/JornadaShell";
 import { Jornada4SuspenseFallback } from "@/components/jornada/Jornada4SuspenseFallback";
 import { JornadaErrorBoundary } from "@/components/jornada/JornadaErrorBoundary";
@@ -558,6 +560,19 @@ function JornadaV4ModuleRoute() {
   );
 }
 
+/** Portada pública: Jornada Base para visitantes (incluido el anónimo); solo una sesión real va al menú. */
+function RootEntry() {
+  const { user, loading } = useAuthContext();
+  if (loading) return <HouseRouteFallback />;
+  if (isRealSessionUser(user)) return <Redirect to="/menu" />;
+  return (
+    <>
+      <SellerRefCapture />
+      <JornadaBaseLanding />
+    </>
+  );
+}
+
 function Router() {
   const [location] = useLocation();
   // Embudos comerciales sin chrome de app (sidebar / bottom nav).
@@ -566,6 +581,13 @@ function Router() {
       <Suspense fallback={<HouseRouteFallback />}>
         <SellerRefCapture />
         <VendedorTriagePage />
+      </Suspense>
+    );
+  }
+  if (location === "/") {
+    return (
+      <Suspense fallback={<HouseRouteFallback />}>
+        <RootEntry />
       </Suspense>
     );
   }
@@ -752,9 +774,6 @@ function Router() {
         </Route>
         <Route path="/api-checkout" component={ApiCheckout} />
         <Route path="/api-docs" component={ApiDocs} />
-        <Route path="/">
-          <Redirect to="/menu" />
-        </Route>
         <Route component={NotFound} />
       </Switch>
       </Suspense>
@@ -903,6 +922,7 @@ function App() {
 
   return (
     <AuthProvider>
+      <RouteSeo />
       <AppErrorBoundary>
         <Router />
       </AppErrorBoundary>
